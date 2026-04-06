@@ -1,0 +1,120 @@
+body {
+  background-color: #0d0d0d;
+  color: #e5e5e5;
+  font-family: Arial, sans-serif;
+}
+
+.dashboard {
+  padding: 2rem;
+}
+
+.dashboard-title {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 0.3rem;
+  text-align: center;
+}
+
+.dashboard-subtitle {
+  color: #a0a0a0;
+  margin-bottom: 2rem;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  background: #111;
+  border: 1px solid #222;
+  border-radius: 12px;
+  padding: 1rem;
+  transition: transform 0.2s ease;
+}
+.stat-card:hover {
+  transform: translateY(-3px);
+}
+
+.stat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stat-icon {
+  font-size: 1.5rem;
+}
+
+.stat-value {
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+.stat-change.up {
+  color: #22c55e;
+}
+.stat-change.down {
+  color: #ef4444;
+}
+
+.stat-desc {
+  font-size: 0.8rem;
+  color: #a0a0a0;
+}
+
+/* Section boxes */
+.section {
+  background: #111;
+  border: 1px solid #222;
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 2rem;
+}
+
+/* Tables */
+.styled-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+.styled-table th,
+.styled-table td {
+  padding: 0.6rem;
+  text-align: left;
+  border-bottom: 1px solid #222;
+}
+.styled-table th {
+  background: #1a1a1a;
+  font-weight: bold;
+}
+
+/* Search bar */
+.search-input {
+  width: 100%;
+  padding: 0.5rem;
+  border-radius: 8px;
+  border: 1px solid #333;
+  background: #0d0d0d;
+  color: #e5e5e5;
+}
+
+/* Status colors */
+.status.active { color: #ef4444; }
+.status.investigating { color: #eab308; }
+.status.resolved { color: #22c55e; }
+.status.acknowledged { color: #a3a3a3; }
+
+/* Priority colors */
+.priority.critical { color: #b91c1c; font-weight: bold; }
+.priority.high { color: #f97316; }
+.priority.medium { color: #eab308; }
+.priority.low { color: #a3a3a3; }
+
+/* Color accents for stat cards */
+.stat-card.blue { border-left: 4px solid #3b82f6; }
+.stat-card.purple { border-left: 4px solid #8b5cf6; }
+.stat-card.red { border-left: 4px solid #ef4444; }
+.stat-card.yellow { border-left: 4px solid #eab308; }

@@ -1,0 +1,184 @@
+########################################
+# TOURIST REQUESTS
+########################################
+
+### 1️⃣ Tourist Registration
+POST http://localhost:5000/api/tourists/register
+Content-Type: application/json
+
+{
+  "username": "Devati",
+  "password": "Coolie",
+  "mobileNo": "8987898783",
+  "age": 21,
+  "gender": "Male",
+  "aadharNo": "4679478505778000"
+}
+
+### 2️⃣ Tourist Login (get JWT token here)
+POST http://localhost:5000/api/tourists/login
+Content-Type: application/json
+
+{
+  "username": "Devati",
+  "password": "Coolie"
+}
+
+### 3️⃣ Get Own Profile (JWT protected)
+GET http://localhost:5000/api/tourists/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZjFlY2MyODA5M2E3YzQ5MDkzZjExMCIsImlhdCI6MTc2MDY5MzM1OSwiZXhwIjoxNzYxMjk4MTU5fQ.K9EJM90iHoFTxdrin9kU5mUjy2HPvt63_Qhnk00cTX4
+
+### 4️⃣ Tourist Logout (JWT protected)
+POST http://localhost:5000/api/tourists/logout
+Authorization: Bearer <YOUR_JWT_TOKEN>
+
+### 5️⃣ Update Tourist Live Location (JWT protected)
+POST http://localhost:5000/api/tourists/update-location
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZjFlY2MyODA5M2E3YzQ5MDkzZjExMCIsImlhdCI6MTc2MDY5MzM1OSwiZXhwIjoxNzYxMjk4MTU5fQ.K9EJM90iHoFTxdrin9kU5mUjy2HPvt63_Qhnk00cTX4
+Content-Type: application/json
+
+{
+  "lat": 28.7041,
+  "lng": 77.1025
+}
+
+### 6️⃣ Add Itinerary Entry (JWT protected)
+POST http://localhost:5000/api/tourists/add-itinerary
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZjFlY2MyODA5M2E3YzQ5MDkzZjExMCIsImlhdCI6MTc2MDY5MzM1OSwiZXhwIjoxNzYxMjk4MTU5fQ.K9EJM90iHoFTxdrin9kU5mUjy2HPvt63_Qhnk00cTX4
+Content-Type: application/json
+
+{
+  "destination": "India Gate, New Delhi"
+}
+
+
+### 6️⃣a Edit Itinerary Entry (JWT protected)
+PUT http://localhost:5000/api/tourists/edit-itinerary/0
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZjFlY2MyODA5M2E3YzQ5MDkzZjExMCIsImlhdCI6MTc2MDY5MzM1OSwiZXhwIjoxNzYxMjk4MTU5fQ.K9EJM90iHoFTxdrin9kU5mUjy2HPvt63_Qhnk00cTX4
+Content-Type: application/json
+
+{
+  "destination": "Red Fort, Delhi"
+}
+
+### 6️⃣b Delete Itinerary Entry (JWT protected)
+DELETE http://localhost:5000/api/tourists/delete-itinerary/0
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZjFlY2MyODA5M2E3YzQ5MDkzZjExMCIsImlhdCI6MTc2MDY5MzM1OSwiZXhwIjoxNzYxMjk4MTU5fQ.K9EJM90iHoFTxdrin9kU5mUjy2HPvt63_Qhnk00cTX4
+
+### 7️⃣ Add Emergency Contact (JWT protected)
+POST http://localhost:5000/api/tourists/add-emergency-contact
+Authorization: Bearer <YOUR_JWT_TOKEN>
+Content-Type: application/json
+
+{
+  "name": "Rajesh Kumar",
+  "relation": "Brother",
+  "mobileNo": "9346397403"
+}
+
+### 1️⃣3️⃣ Issue DTID (JWT protected)
+POST http://localhost:5000/api/tourists/issue-dtid
+Authorization: Bearer <YOUR_JWT_TOKEN>
+Content-Type: application/json
+
+{
+  "validFrom": "2025-09-11T00:00:00.000Z",
+  "validTo": "2025-09-20T23:59:59.000Z"
+}
+
+### 1️⃣4️⃣ Verify DTID (No Auth)
+POST http://localhost:5000/api/tourists/verify-dtid
+Content-Type: application/json
+
+{
+  "dtid": "DTID-68c3c256f7cb4f32ace294a6-1757669089779",
+  "payloadHash": "f78b8edf2f3644c6ad84ec7938371ba1868aba6c32aaa3010880eef3eadda407"
+}
+
+### 1️⃣5️⃣ Revoke DTID (JWT protected)
+POST http://localhost:5000/api/tourists/revoke-dtid
+Authorization: Bearer <YOUR_JWT_TOKEN>
+
+
+########################################
+# POLICE REQUESTS
+########################################
+
+### 8️⃣ Police Registration
+POST http://localhost:5000/api/police/register
+Content-Type: application/json
+
+{
+  "policeId": "abc123",
+  "password": "123456",
+  "role": "inspector",
+  "station": "Delhi Central",
+  "mobileNo": "9876543210",
+  "email": "abc@police.in"
+}
+
+
+### 9️⃣ Police Login
+POST http://localhost:5000/api/police/login
+Content-Type: application/json
+
+{
+  "policeId": "abc123",
+  "password": "123456"
+}
+
+### 🔟 Police Dashboard (JWT protected)
+GET http://localhost:5000/api/police/dashboard
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZjIxODUxZDI2YWY5ZjA3ZjY5ZWVhYiIsInBvbGljZUlkIjoiYWJjMTIzIiwicm9sZSI6Imluc3BlY3RvciIsImlhdCI6MTc2MDY5NjUzMywiZXhwIjoxNzYwNzgyOTMzfQ.NBMdhdrOTQirjKJjX-2BUv0eigYDW4qp8OTNE53SGyQ
+
+### 1️⃣1️⃣ Get All Tourists (Police only)
+GET http://localhost:5000/api/police/tourists
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZjIxODUxZDI2YWY5ZjA3ZjY5ZWVhYiIsInBvbGljZUlkIjoiYWJjMTIzIiwicm9sZSI6Imluc3BlY3RvciIsImlhdCI6MTc2MDY5NjUzMywiZXhwIjoxNzYwNzgyOTMzfQ.NBMdhdrOTQirjKJjX-2BUv0eigYDW4qp8OTNE53SGyQ
+
+### 1️⃣2️⃣ Delete Tourist by ID
+DELETE http://localhost:5000/api/police/tourists/68c2737c5d28efb5ee1216e2
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZjIxODUxZDI2YWY5ZjA3ZjY5ZWVhYiIsInBvbGljZUlkIjoiYWJjMTIzIiwicm9sZSI6Imluc3BlY3RvciIsImlhdCI6MTc2MDY5NjUzMywiZXhwIjoxNzYwNzgyOTMzfQ.NBMdhdrOTQirjKJjX-2BUv0eigYDW4qp8OTNE53SGyQ
+
+
+########################################
+# ITINERARY REQUESTS (NO AUTH)
+########################################
+
+### 1️⃣ Get All Itineraries
+GET http://localhost:5000/api/itinerary
+
+### 2️⃣ Add Itinerary for a Tourist
+POST http://localhost:5000/api/itinerary/add
+Content-Type: application/json
+
+{
+  "destination": "Taj Mahal, Agra"
+}
+
+### 3️⃣ Edit Itinerary by Index
+PUT http://localhost:5000/api/itinerary/edit/Devati/0
+Content-Type: application/json
+
+{
+  "destination": "Red Fort, Delhi"
+}
+
+### 4️⃣ Delete Itinerary by Index
+DELETE http://localhost:5000/api/itinerary/delete/Devati/0
+
+
+########################################
+# INCIDENT REQUESTS
+########################################
+
+### 🆘 Report Incident (JWT protected)
+POST http://localhost:5000/api/incidents
+Authorization: Bearer <YOUR_JWT_TOKEN>
+Content-Type: application/json
+
+{
+  "type": "Theft",
+  "description": "Lost my wallet at India Gate",
+  "lat": 28.6129,
+  "lng": 77.2295
+}
